@@ -19,7 +19,7 @@ int main(void)
     sceGuInit();
     sceGuStart(GU_DIRECT, display_list);
 
-    sceGuDrawBuffer(GU_PSM_8888, (void *)0x88000, BUFFER_WIDTH);
+    sceGuDrawBuffer(GU_PSM_8888, (void *)0x00000, BUFFER_WIDTH);
     sceGuDispBuffer(SCREEN_WIDTH, SCREEN_HEIGHT, (void *)0x88000, BUFFER_WIDTH);
     sceGuDepthBuffer((void *)0x110000, BUFFER_WIDTH);
 
@@ -35,6 +35,7 @@ int main(void)
 
     sceGuFinish();
     sceGuSync(0, 0);
+    sceGuSwapBuffers();
     sceDisplayWaitVblankStart();
     sceGuDisplay(GU_TRUE);
 
