@@ -16,7 +16,6 @@ PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER | THREAD_ATTR_VFPU);
 #define PI 3.14159265358979323846f
 
 typedef struct {
-    unsigned int color;
     float x, y, z;
 } Vertex;
 
@@ -24,23 +23,23 @@ static unsigned int __attribute__((aligned(16))) list[262144];
 
 static const Vertex cubeVertices[] = {
     /* front */
-    {0xFF2020D0, -1,-1, 1}, {0xFF2020D0, 1,-1, 1}, {0xFF2020D0, 1, 1, 1},
-    {0xFF2020D0, -1,-1, 1}, {0xFF2020D0, 1, 1, 1}, {0xFF2020D0, -1, 1, 1},
+    {-1,-1, 1}, {1,-1, 1}, {1, 1, 1},
+    {-1,-1, 1}, {1, 1, 1}, {-1, 1, 1},
     /* back */
-    {0xFF2020D0, 1,-1,-1}, {0xFF2020D0, -1,-1,-1}, {0xFF2020D0, -1, 1,-1},
-    {0xFF2020D0, 1,-1,-1}, {0xFF2020D0, -1, 1,-1}, {0xFF2020D0, 1, 1,-1},
+    {1,-1,-1}, {-1,-1,-1}, {-1, 1,-1},
+    {1,-1,-1}, {-1, 1,-1}, {1, 1,-1},
     /* left */
-    {0xFF2020D0, -1,-1,-1}, {0xFF2020D0, -1,-1, 1}, {0xFF2020D0, -1, 1, 1},
-    {0xFF2020D0, -1,-1,-1}, {0xFF2020D0, -1, 1, 1}, {0xFF2020D0, -1, 1,-1},
+    {-1,-1,-1}, {-1,-1, 1}, {-1, 1, 1},
+    {-1,-1,-1}, {-1, 1, 1}, {-1, 1,-1},
     /* right */
-    {0xFF2020D0, 1,-1, 1}, {0xFF2020D0, 1,-1,-1}, {0xFF2020D0, 1, 1,-1},
-    {0xFF2020D0, 1,-1, 1}, {0xFF2020D0, 1, 1,-1}, {0xFF2020D0, 1, 1, 1},
+    {1,-1, 1}, {1,-1,-1}, {1, 1,-1},
+    {1,-1, 1}, {1, 1,-1}, {1, 1, 1},
     /* top */
-    {0xFF2020D0, -1, 1, 1}, {0xFF2020D0, 1, 1, 1}, {0xFF2020D0, 1, 1,-1},
-    {0xFF2020D0, -1, 1, 1}, {0xFF2020D0, 1, 1,-1}, {0xFF2020D0, -1, 1,-1},
+    {-1, 1, 1}, {1, 1, 1}, {1, 1,-1},
+    {-1, 1, 1}, {1, 1,-1}, {-1, 1,-1},
     /* bottom */
-    {0xFF2020D0, -1,-1,-1}, {0xFF2020D0, 1,-1,-1}, {0xFF2020D0, 1,-1, 1},
-    {0xFF2020D0, -1,-1,-1}, {0xFF2020D0, 1,-1, 1}, {0xFF2020D0, -1,-1, 1}
+    {-1,-1,-1}, {1,-1,-1}, {1,-1, 1},
+    {-1,-1,-1}, {1,-1, 1}, {-1,-1, 1}
 };
 
 static float carX = 0.0f;
@@ -58,10 +57,9 @@ static void drawCube(float x, float y, float z,
     sceGumTranslate(&pos);
     sceGumScale(&scale);
 
-    /* The vertex colors are overridden by the material color below. */
     sceGuColor(color);
     sceGumDrawArray(GU_TRIANGLES,
-        GU_COLOR_8888 | GU_VERTEX_32BITF | GU_TRANSFORM_3D,
+        GU_VERTEX_32BITF | GU_TRANSFORM_3D,
         36, NULL, cubeVertices);
     sceGumPopMatrix();
 }
