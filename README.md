@@ -32,3 +32,6 @@ This is an early prototype. Traffic, missions, parking objectives, car selection
 ## GitHub Actions
 
 Every push to `main` attempts a PSP SDK build and uploads `EBOOT.PBP` as an artifact when compilation succeeds.
+
+
+The prototype uses procedural geometry and is still awaiting a successful CI build and real PSP hardware testing.
